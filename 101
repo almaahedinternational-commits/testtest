@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fiche Technique de l'Activité (Idée / Projet)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6;
+            color: #1f2937;
+        }
+        .form-input, .form-textarea {
+            width: 100%;
+            border: 1px solid #d1d5db;
+            border-radius: 0.375rem;
+            padding: 0.5rem;
+            background-color: #f9fafb;
+            transition: all 0.2s;
+        }
+        .form-input:focus, .form-textarea:focus {
+            outline: none;
+            border-color: #3b82f6;
+            background-color: #ffffff;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+        .section-header {
+            background-color: #1e293b;
+            color: white;
+            padding: 0.75rem 1rem;
+            border-radius: 0.375rem;
+            font-weight: 600;
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+            page-break-after: avoid;
+        }
+        .print-only { display: none; }
+        
+        @media print {
+            body { background-color: white; }
+            .no-print { display: none !important; }
+            .print-only { display: block; }
+            .container { max-width: 100% !important; padding: 0 !important; box-shadow: none !important; }
+            .section-header { background-color: #f1f5f9 !important; color: #0f172a !important; border: 1px solid #cbd5e1; }
+            .form-input, .form-textarea { border: none; border-bottom: 1px solid #94a3b8; border-radius: 0; background-color: transparent; }
+            textarea { height: auto !important; min-height: 80px; }
+            .page-break { page-break-before: always; }
+            /* Force background colors to print */
+            * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+
+    <div class="max-w-5xl mx-auto bg-white p-8 md:p-12 shadow-lg rounded-xl container">
+        
+        <!-- En-tête -->
+        <div class="text-center mb-10 border-b pb-6">
+            <h1 class="text-3xl font-bold text-slate-800 uppercase tracking-wide">Fiche Technique de l'Activité</h1>
+            <p class="text-slate-500 mt-2 text-lg">Croquis d'identification et d'évaluation (Idée / Projet)</p>
+        </div>
+
+        <!-- Section 1 -->
+        <h2 class="section-header">1. Identification et caractéristiques générales</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div>
+                <label class="block text-sm font-medium text-slate-700 mb-1">1.1 Intitulé de l'idée</label>
+                <input type="text" class="form-input">
+            </div>
+            <div>
+                <label class="block text-sm font-medium text-slate-700 mb-1">1.2 Code ou identifiant</label>
+                <input type="text" class="form-input">
+            </div>
+            <div>
+                <label class="block text-sm font-medium text-slate-700 mb-1">1.3 Pays / Marché de référence</label>
+                <input type="text" class="form-input">
+            </div>
+            <div>
+                <label class="block text-sm font-medium text-slate-700 mb-2">1.4 Domaine principal</label>
+                <div class="space-y-2">
+                    <label class="inline-flex items-center mr-4">
+                        <input type="radio" name="domaine" class="text-blue-600 form-radio">
+                        <span class="ml-2">Priorités nationales</span>
+                    </label>
+                    <label class="inline-flex items-center">
+                        <input type="radio" name="domaine" class="text-blue-600 form-radio">
+                        <span class="ml-2">Autres</span>
+                    </label>
+                    <input type="text" placeholder="Précisez..." class="form-input mt-1 border-b">
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 2 -->
+        <h2 class="section-header">2. Description de l'idée</h2>
+        <div class="space-y-4">
+            <div>
+                <label class="block text-sm font-medium text-slate-700 mb-1">2.1 Présentation brève</label>
+                <textarea rows="3" class="form-textarea"></textarea>
+            </div>
+            <div>
+                <label class="block text-sm font-medium text-slate-700 mb-1">2.2 Problème / Besoin ciblé</label>
+                <textarea rows="3" class="form-textarea"></textarea>
+            </div>
+            <div>
+                <label class="block text-sm font-medium text-slate-700 mb-1">2.3 Solution proposée</label>
+                <textarea rows="3" class="form-textarea"></textarea>
+            </div>
+            <div>
+                <label class="block text-sm font-medium text-slate-700 mb-1">2.4 Population / Marché cible</label>
+                <input type="text" class="form-input">
+            </div>
+            <div>
+                <label class="block text-sm font-medium text-slate-700 mb-1">2.5 Acteurs concernés (Parties prenantes, ex: partenaire socioéconomique)</label>
+                <textarea rows="2" class="form-textarea"></textarea>
+            </div>
+        </div>
+
+        <!-- Section 3 -->
+        <h2 class="section-header">3. Nature de l'idée</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div>
+                <label class="block text-sm font-semibold text-slate-800 mb-3 border-b pb-1">3.1 Type</label>
+                <div class="space-y-2">
+                    <label class="flex items-center"><input type="radio" name="type" class="mr-2"> Produit</label>
+                    <label class="flex items-center"><input type="radio" name="type" class="mr-2"> Service</label>
+                    <label class="flex items-center"><input type="radio" name="type" class="mr-2"> Plateforme</label>
+                    <label class="flex items-center"><input type="radio" name="type" class="mr-2"> Procédé</label>
+                    <label class="flex items-center"><input type="radio" name="type" class="mr-2"> Modèle organisationnel</label>
+                </div>
+            </div>
+            <div>
+                <label class="block text-sm font-semibold text-slate-800 mb-3 border-b pb-1">3.2 Secteur d'application</label>
+                <input type="text" class="form-input">
+            </div>
+        </div>
+        <div class="mt-6">
+            <label class="block text-sm font-semibold text-slate-800 mb-3 border-b pb-1">3.3 Caractère</label>
+            <div class="space-y-4">
+                <label class="flex items-start">
+                    <input type="radio" name="caractere" class="mt-1 mr-3">
+                    <div>
+                        <span class="font-medium">Innovation de rupture</span><br>
+                        <span class="text-sm text-slate-500">Idée introduisant un changement majeur qui transforme profondément un usage, un marché ou un mode de fonctionnement.</span>
+                    </div>
+                </label>
+                <label class="flex items-start">
+                    <input type="radio" name="caractere" class="mt-1 mr-3">
+                    <div>
+                        <span class="font-medium">Adaptation</span><br>
+                        <span class="text-sm text-slate-500">Idée existante ajustée à un nouveau contexte.</span>
+                    </div>
+                </label>
+                <label class="flex items-start">
+                    <input type="radio" name="caractere" class="mt-1 mr-3">
+                    <div>
+                        <span class="font-medium">Amélioration</span><br>
+                        <span class="text-sm text-slate-500">Optimisation d’une solution déjà connue.</span>
+                    </div>
+                </label>
+                <div class="bg-blue-50/50 p-4 rounded-lg border border-blue-100">
+                    <label class="flex items-start">
+                        <input type="radio" name="caractere" class="mt-1 mr-3">
+                        <div>
+                            <span class="font-medium">Duplication contextualisée</span><br>
+                            <span class="text-sm text-slate-500">Reprise d’un modèle déjà fonctionnel ailleurs, avec ajustements locaux.</span>
+                        </div>
+                    </label>
+                    <div class="mt-3 ml-7">
+                        <label class="block text-sm font-medium text-blue-800 mb-1">↳ Quels sont les freins majeurs à la duplication en Algérie ? (Culturel, Infrastructure, Légal, etc.)</label>
+                        <textarea rows="2" class="form-textarea bg-white"></textarea>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="page-break"></div>
+
+        <!-- Section 4 -->
+        <h2 class="section-header">4. Impacts attendus <span class="text-sm font-normal text-slate-300 ml-2">(Évaluation : Faible = 1, Modéré = 3, Elevé = 5)</span></h2>
+        
+        <h3 class="font-bold text-slate-700 mb-3 mt-4">4.1 Impacts économiques</h3>
+        <div class="space-y-3 bg-slate-50 p-4 rounded border border-slate-200">
+            <div class="flex flex-col md:flex-row md:items-center justify-between border-b pb-2">
+                <span class="text-sm">Création d’emploi direct et/ou indirect</span>
+                <div class="flex gap-4 mt-2 md:mt-0 text-sm">
+                    <label><input type="radio" name="i_emp"> Faible (1)</label>
+                    <label><input type="radio" name="i_emp"> Modéré (3)</label>
+                    <label><input type="radio" name="i_emp"> Elevé (5)</label>
+                </div>
+            </div>
+            <div class="flex flex-col md:flex-row md:items-center justify-between border-b pb-2">
+                <span class="text-sm">Réduction des importations</span>
+                <div class="flex gap-4 mt-2 md:mt-0 text-sm">
+                    <label><input type="radio" name="i_imp"> Faible (1)</label>
+                    <label><input type="radio" name="i_imp"> Modéré (3)</label>
+                    <label><input type="radio" name="i_imp"> Elevé (5)</label>
+                </div>
+            </div>
+            <div class="flex flex-col md:flex-row md:items-center justify-between border-b pb-2">
+                <span class="text-sm">Génération de revenus</span>
+                <div class="flex gap-4 mt-2 md:mt-0 text-sm">
+                    <label><input type="radio" name="i_rev"> Faible (1)</label>
+                    <label><input type="radio" name="i_rev"> Modéré (3)</label>
+                    <label><input type="radio" name="i_rev"> Elevé (5)</label>
+                </div>
+            </div>
+            <div class="flex flex-col md:flex-row md:items-center justify-between border-b pb-2 bg-blue-50 p-2 -mx-2 rounded">
+                <span class="text-sm font-medium text-blue-800">Potentiel d'exportation (Afrique, MENA, Europe)</span>
+                <div class="flex gap-4 mt-2 md:mt-0 text-sm font-medium">
+                    <label><input type="radio" name="i_exp"> Faible (1)</label>
+                    <label><input type="radio" name="i_exp"> Modéré (3)</label>
+                    <label><input type="radio" name="i_exp"> Elevé (5)</label>
+                </div>
+            </div>
+            <div class="flex flex-col md:flex-row md:items-center justify-between border-b pb-2">
+                <span class="text-sm">Développement d’une filière locale (agriculture, numérique…)</span>
+                <div class="flex gap-6 mt-2 md:mt-0 text-sm">
+                    <label><input type="radio" name="i_fil"> Oui</label>
+                    <label><input type="radio" name="i_fil"> Non</label>
+                </div>
+            </div>
+            <div class="flex flex-col md:flex-row md:items-center justify-between">
+                <span class="text-sm">Attraction d’investissement privé</span>
+                <div class="flex gap-6 mt-2 md:mt-0 text-sm">
+                    <label><input type="radio" name="i_inv"> Oui</label>
+                    <label><input type="radio" name="i_inv"> Non</label>
+                </div>
+            </div>
+        </div>
+
+        <h3 class="font-bold text-slate-700 mb-3 mt-6">4.2 Impacts sociaux</h3>
+        <div class="space-y-3 bg-slate-50 p-4 rounded border border-slate-200">
+            <div class="flex flex-col md:flex-row md:items-center justify-between border-b pb-2">
+                <span class="text-sm">Amélioration des conditions / qualité de vie</span>
+                <div class="flex gap-4 mt-2 md:mt-0 text-sm">
+                    <label><input type="radio" name="s_vie"> Faible (1)</label>
+                    <label><input type="radio" name="s_vie"> Modéré (3)</label>
+                    <label><input type="radio" name="s_vie"> Elevé (5)</label>
+                </div>
+            </div>
+            <div class="flex flex-col md:flex-row md:items-center justify-between border-b pb-2">
+                <span class="text-sm">Accès facilité à un service (santé, transport, éducation…)</span>
+                <div class="flex gap-4 mt-2 md:mt-0 text-sm">
+                    <label><input type="radio" name="s_acc"> Faible (1)</label>
+                    <label><input type="radio" name="s_acc"> Modéré (3)</label>
+                    <label><input type="radio" name="s_acc"> Elevé (5)</label>
+                </div>
+            </div>
+            <div class="flex flex-col md:flex-row md:items-center justify-between border-b pb-2">
+                <span class="text-sm">Réduction du chômage local</span>
+                <div class="flex gap-4 mt-2 md:mt-0 text-sm">
+                    <label><input type="radio" name="s_cho"> Faible (1)</label>
+                    <label><input type="radio" name="s_cho"> Modéré (3)</label>
+                    <label><input type="radio" name="s_cho"> Elevé (5)</label>
+                </div>
+            </div>
+            <div class="flex flex-col md:flex-row md:items-center justify-between border-b pb-2">
+                <span class="text-sm">Inclusion de populations vulnérables</span>
+                <div class="flex gap-6 mt-2 md:mt-0 text-sm">
+                    <label><input type="radio" name="s_inc"> Oui</label>
+                    <label><input type="radio" name="s_inc"> Non</label>
+                </div>
+            </div>
+            <div class="flex flex-col md:flex-row md:items-center justify-between">
+                <span class="text-sm">Développement de compétences (formation)</span>
+                <div class="flex gap-6 mt-2 md:mt-0 text-sm">
+                    <label><input type="radio" name="s_com"> Oui</label>
+                    <label><input type="radio" name="s_com"> Non</label>
+                </div>
+            </div>
+        </div>
+
+        <h3 class="font-bold text-slate-700 mb-3 mt-6">4.3 Impacts environnementaux</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-slate-50 p-4 rounded border border-slate-200">
+            <div class="flex justify-between text-sm border-b pb-2 sm:border-none sm:pb-0">
+                <span>Réduction des émissions de CO2</span>
+                <div class="flex gap-4"><label><input type="radio" name="e_co2"> Oui</label><label><input type="radio" name="e_co2"> Non</label></div>
+            </div>
+            <div class="flex justify-between text-sm border-b pb-2 sm:border-none sm:pb-0">
+                <span>Diminution des déchets</span>
+                <div class="flex gap-4"><label><input type="radio" name="e_dec"> Oui</label><label><input type="radio" name="e_dec"> Non</label></div>
+            </div>
+            <div class="flex justify-between text-sm border-b pb-2 sm:border-none sm:pb-0">
+                <span>Optimisation de l’eau</span>
+                <div class="flex gap-4"><label><input type="radio" name="e_eau"> Oui</label><label><input type="radio" name="e_eau"> Non</label></div>
+            </div>
+            <div class="flex justify-between text-sm border-b pb-2 sm:border-none sm:pb-0">
+                <span>Énergies renouvelables</span>
+                <div class="flex gap-4"><label><input type="radio" name="e_enr"> Oui</label><label><input type="radio" name="e_enr"> Non</label></div>
+            </div>
+            <div class="flex justify-between text-sm sm:col-span-2">
+                <span>Soutien à l’efficacité énergétique</span>
+                <div class="flex gap-4 sm:justify-end sm:w-1/2"><label><input type="radio" name="e_eff"> Oui</label><label><input type="radio" name="e_eff"> Non</label></div>
+            </div>
+        </div>
+
+        <!-- Section 5 -->
+        <h2 class="section-header">5. Faisabilité technique <span class="text-sm font-normal text-slate-300 ml-2">(Évaluation : Faible=1, Modéré=3, Elevé=5)</span></h2>
+        <div class="space-y-4">
+            <div>
+                <label class="block text-sm font-medium text-slate-700 mb-1">5.1 Technologie nécessaire</label>
+                <input type="text" class="form-input mb-2">
+                <div class="flex items-center text-sm gap-4">
+                    <span class="text-slate-600">Disponibilité en Algérie :</span>
+                    <label><input type="radio" name="tech_disp"> Oui</label>
+                    <label><input type="radio" name="tech_disp"> Partielle</label>
+                    <label><input type="radio" name="tech_disp"> Non</label>
+                </div>
+            </div>
+            
+            <div class="flex flex-col md:flex-row md:items-center justify-between border-t pt-3">
+                <span class="text-sm font-medium">5.2 Disponibilité Equipement et matériels</span>
+                <div class="flex gap-4 mt-2 md:mt-0 text-sm">
+                    <label><input type="radio" name="equip_disp"> Oui</label>
+                    <label><input type="radio" name="equip_disp"> Partielle</label>
+                    <label><input type="radio" name="equip_disp"> Non</label>
+                </div>
+            </div>
+            
+            <div class="flex flex-col md:flex-row md:items-center justify-between border-t pt-3">
+                <span class="text-sm font-medium">5.3 Disponibilité Compétence technique</span>
+                <div class="flex gap-4 mt-2 md:mt-0 text-sm">
+                    <label><input type="radio" name="comp_disp"> Oui</label>
+                    <label><input type="radio" name="comp_disp"> Partielle</label>
+                    <label><input type="radio" name="comp_disp"> Rare</label>
+                    <label><input type="radio" name="comp_disp"> Non</label>
+                </div>
+            </div>
+
+            <div class="flex flex-col md:flex-row md:items-center justify-between border-t pt-3">
+                <span class="text-sm font-medium">5.4 Niveau de complexité</span>
+                <div class="flex gap-4 mt-2 md:mt-0 text-sm">
+                    <label><input type="radio" name="complex"> Faible (1)</label>
+                    <label><input type="radio" name="complex"> Modéré (3)</label>
+                    <label><input type="radio" name="complex"> Elevé (5)</label>
+                </div>
+            </div>
+
+            <div class="flex flex-col md:flex-row md:items-center justify-between border-t pt-3 bg-blue-50 p-2 -mx-2 rounded">
+                <span class="text-sm font-medium text-blue-800">5.5 Dépendance aux infrastructures locales <span class="font-normal text-xs">(E-paiement, logistique, internet haut débit)</span></span>
+                <div class="flex gap-4 mt-2 md:mt-0 text-sm font-medium">
+                    <label><input type="radio" name="infra_dep"> Faible (1)</label>
+                    <label><input type="radio" name="infra_dep"> Modéré (3)</label>
+                    <label><input type="radio" name="infra_dep"> Elevé (5)</label>
+                </div>
+            </div>
+        </div>
+
+        <div class="page-break"></div>
+
+        <!-- Section 6 -->
+        <h2 class="section-header">6. Faisabilité économique <span class="text-sm font-normal text-slate-300 ml-2">(Évaluation : Faible=1, Moyen=3, Elevé=5)</span></h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-4">
+            <div class="flex justify-between items-center border-b pb-2">
+                <span class="text-sm font-medium">6.1 Coût de mise en œuvre</span>
+                <div class="flex gap-3 text-sm">
+                    <label><input type="radio" name="cout"> (1)</label>
+                    <label><input type="radio" name="cout"> (3)</label>
+                    <label><input type="radio" name="cout"> (5)</label>
+                </div>
+            </div>
+            <div class="flex justify-between items-center border-b pb-2">
+                <span class="text-sm font-medium">6.2 Besoin de financement initial</span>
+                <div class="flex gap-3 text-sm">
+                    <label><input type="radio" name="fina"> (1)</label>
+                    <label><input type="radio" name="fina"> (3)</label>
+                    <label><input type="radio" name="fina"> (5)</label>
+                </div>
+            </div>
+            <div class="flex justify-between items-center border-b pb-2">
+                <span class="text-sm font-medium">6.3 Potentiel de rentabilité</span>
+                <div class="flex gap-3 text-sm">
+                    <label><input type="radio" name="rent"> (1)</label>
+                    <label><input type="radio" name="rent"> (3)</label>
+                    <label><input type="radio" name="rent"> (5)</label>
+                </div>
+            </div>
+            <div class="flex justify-between items-center border-b pb-2">
+                <span class="text-sm font-medium">6.5 Pression concurrentielle</span>
+                <div class="flex gap-3 text-sm">
+                    <label><input type="radio" name="conc"> (1)</label>
+                    <label><input type="radio" name="conc"> (3)</label>
+                    <label><input type="radio" name="conc"> (5)</label>
+                </div>
+            </div>
+            <div class="md:col-span-2 pt-2">
+                <span class="text-sm font-medium block mb-2">6.4 Délai estimé de retour économique</span>
+                <div class="flex gap-6 text-sm">
+                    <label><input type="radio" name="retour"> Court terme</label>
+                    <label><input type="radio" name="retour"> Moyen terme</label>
+                    <label><input type="radio" name="retour"> Long terme</label>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 7 -->
+        <h2 class="section-header">7. Faisabilité réglementaire</h2>
+        <div class="space-y-4 bg-slate-50 p-4 rounded border border-slate-200">
+            <div class="flex flex-col md:flex-row md:items-center justify-between">
+                <span class="text-sm font-medium">7.1 Cadre juridique</span>
+                <div class="flex gap-4 mt-2 md:mt-0 text-sm">
+                    <label><input type="radio" name="cadre"> Défini</label>
+                    <label><input type="radio" name="cadre"> Partiellement défini</label>
+                    <label><input type="radio" name="cadre"> Absent</label>
+                </div>
+            </div>
+            <div class="border-t pt-3">
+                <span class="text-sm font-medium block mb-2">7.2 Autorisation / Agrément</span>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="flex gap-4 text-sm">
+                        <label><input type="radio" name="auto"> Aucune</label>
+                        <label><input type="radio" name="auto"> Limitée</label>
+                        <label><input type="radio" name="auto"> Multiple</label>
+                    </div>
+                    <div class="flex items-center gap-4 text-sm">
+                        <span class="text-slate-500 italic">Facilité d'obtention :</span>
+                        <label><input type="radio" name="faci"> Facile</label>
+                        <label><input type="radio" name="faci"> Moyenne</label>
+                        <label><input type="radio" name="faci"> Difficile</label>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 8 -->
+        <h2 class="section-header">8. Acceptabilité sociale <span class="text-sm font-normal text-slate-300 ml-2">(Évaluation : Faible=1, Moyen=3, Elevé=5)</span></h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-4">
+            <div class="flex justify-between items-center border-b pb-2">
+                <span class="text-sm font-medium">8.1 Niveau d’acceptation</span>
+                <div class="flex gap-3 text-sm">
+                    <label><input type="radio" name="accep"> (1)</label>
+                    <label><input type="radio" name="accep"> (3)</label>
+                    <label><input type="radio" name="accep"> (5)</label>
+                </div>
+            </div>
+            <div class="flex justify-between items-center border-b pb-2">
+                <span class="text-sm font-medium">8.2 Besoin de sensibilisation</span>
+                <div class="flex gap-3 text-sm">
+                    <label><input type="radio" name="sens"> (1)</label>
+                    <label><input type="radio" name="sens"> (3)</label>
+                    <label><input type="radio" name="sens"> (5)</label>
+                </div>
+            </div>
+            <div class="flex justify-between items-center border-b pb-2">
+                <span class="text-sm font-medium">8.4 Risque de résistance sociale</span>
+                <div class="flex gap-3 text-sm">
+                    <label><input type="radio" name="resist"> (1)</label>
+                    <label><input type="radio" name="resist"> (3)</label>
+                    <label><input type="radio" name="resist"> (5)</label>
+                </div>
+            </div>
+            <div class="flex justify-between items-center border-b pb-2">
+                <span class="text-sm font-medium">8.3 Réaction probable des PP</span>
+                <div class="flex gap-3 text-xs md:text-sm">
+                    <label><input type="radio" name="react"> Fav.</label>
+                    <label><input type="radio" name="react"> Réservé</label>
+                    <label><input type="radio" name="react"> Défav.</label>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 9 -->
+        <h2 class="section-header">9. Analyse des risques <span class="text-sm font-normal text-slate-300 ml-2">(Évaluation : Faible=1, Moyen=3, Elevé=5)</span></h2>
+        <div class="space-y-4">
+            <div class="flex flex-col md:flex-row md:items-start justify-between border-b pb-3">
+                <div class="md:w-3/4">
+                    <span class="text-sm font-bold block">9.1 Niveau de risque technique</span>
+                    <span class="text-xs text-slate-500">Probabilité de difficultés liées à la technologie, aux équipements, aux compétences ou à la mise en œuvre.</span>
+                    <input type="text" class="form-input mt-1 h-8 text-sm" placeholder="Préciser...">
+                </div>
+                <div class="flex gap-3 mt-2 md:mt-0 text-sm whitespace-nowrap">
+                    <label><input type="radio" name="r_tech"> (1)</label>
+                    <label><input type="radio" name="r_tech"> (3)</label>
+                    <label><input type="radio" name="r_tech"> (5)</label>
+                </div>
+            </div>
+            <div class="flex flex-col md:flex-row md:items-start justify-between border-b pb-3">
+                <div class="md:w-3/4">
+                    <span class="text-sm font-bold block">9.2 Niveau de risque financier</span>
+                    <span class="text-xs text-slate-500">Probabilité de difficultés liées au financement, aux coûts, à la trésorerie ou à la rentabilité.</span>
+                    <input type="text" class="form-input mt-1 h-8 text-sm" placeholder="Préciser...">
+                </div>
+                <div class="flex gap-3 mt-2 md:mt-0 text-sm whitespace-nowrap">
+                    <label><input type="radio" name="r_fin"> (1)</label>
+                    <label><input type="radio" name="r_fin"> (3)</label>
+                    <label><input type="radio" name="r_fin"> (5)</label>
+                </div>
+            </div>
+            <div class="flex flex-col md:flex-row md:items-start justify-between border-b pb-3">
+                <div class="md:w-3/4">
+                    <span class="text-sm font-bold block">9.3 Niveau de risque opérationnel</span>
+                    <span class="text-xs text-slate-500">Risques liés à l’organisation, logistique, coordination, approvisionnement ou exécution.</span>
+                    <input type="text" class="form-input mt-1 h-8 text-sm" placeholder="Préciser...">
+                </div>
+                <div class="flex gap-3 mt-2 md:mt-0 text-sm whitespace-nowrap">
+                    <label><input type="radio" name="r_ope"> (1)</label>
+                    <label><input type="radio" name="r_ope"> (3)</label>
+                    <label><input type="radio" name="r_ope"> (5)</label>
+                </div>
+            </div>
+            <div class="flex flex-col md:flex-row md:items-start justify-between border-b pb-3">
+                <div class="md:w-3/4">
+                    <span class="text-sm font-bold block text-red-700">9.4 Niveau global de vulnérabilité du projet</span>
+                    <span class="text-xs text-slate-500">Degré général d’exposition du projet à des difficultés majeures.</span>
+                </div>
+                <div class="flex gap-3 mt-2 md:mt-0 text-sm whitespace-nowrap font-bold">
+                    <label><input type="radio" name="r_vul"> (1)</label>
+                    <label><input type="radio" name="r_vul"> (3)</label>
+                    <label><input type="radio" name="r_vul"> (5)</label>
+                </div>
+            </div>
+            <div class="flex flex-col md:flex-row md:items-start justify-between">
+                <div class="md:w-3/4">
+                    <span class="text-sm font-bold block text-green-700">9.5 Existence de mesures d’atténuation</span>
+                    <span class="text-xs text-slate-500">Présence de solutions permettant de prévenir, réduire ou gérer les risques identifiés.</span>
+                    <textarea class="form-textarea mt-1" rows="2" placeholder="Décrire les mesures..."></textarea>
+                </div>
+                <div class="flex gap-3 mt-2 md:mt-0 text-sm whitespace-nowrap">
+                    <label><input type="radio" name="r_att"> (1)</label>
+                    <label><input type="radio" name="r_att"> (3)</label>
+                    <label><input type="radio" name="r_att"> (5)</label>
+                </div>
+            </div>
+        </div>
+
+        <div class="page-break"></div>
+
+        <!-- Section 10 -->
+        <h2 class="section-header">10. Délai de mise en œuvre</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div>
+                <span class="text-sm font-medium block mb-2">10.1 Délai estimé de lancement</span>
+                <div class="flex flex-col gap-2 text-sm">
+                    <label><input type="radio" name="lancement"> Court terme (&lt; 1 an)</label>
+                    <label><input type="radio" name="lancement"> Moyen terme (1–3 ans)</label>
+                    <label><input type="radio" name="lancement"> Long terme (&gt; 3 ans)</label>
+                </div>
+            </div>
+            <div>
+                <span class="text-sm font-medium block mb-2">10.2 Possibilité de mise en œuvre progressive</span>
+                <div class="flex gap-4 text-sm mt-2">
+                    <label><input type="radio" name="progres"> Oui</label>
+                    <label><input type="radio" name="progres"> Partiellement</label>
+                    <label><input type="radio" name="progres"> Non</label>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 11 -->
+        <h2 class="section-header">11. Proposition de mécanismes (Orienter vers...)</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 bg-slate-50 p-5 rounded border border-slate-200">
+            <div>
+                <span class="text-sm font-bold text-slate-800 block mb-3 border-b pb-1">Idée à vocation de recherche</span>
+                <div class="space-y-2 text-sm">
+                    <label class="flex items-center"><input type="checkbox" class="mr-2"> Projets de recherche</label>
+                    <label class="flex items-center"><input type="checkbox" class="mr-2"> PRFU</label>
+                    <label class="flex items-center"><input type="checkbox" class="mr-2"> PNR</label>
+                    <label class="flex items-center"><input type="checkbox" class="mr-2"> Axe formation doctorale</label>
+                    <label class="flex items-center"><input type="checkbox" class="mr-2"> Projet de laboratoire</label>
+                    <input type="text" placeholder="Autres..." class="form-input mt-1 h-8">
+                </div>
+            </div>
+            <div>
+                <span class="text-sm font-bold text-slate-800 block mb-3 border-b pb-1">Idée à vocation entrepreneuriale</span>
+                <div class="space-y-2 text-sm">
+                    <label class="flex items-center"><input type="checkbox" class="mr-2"> Startup</label>
+                    <label class="flex items-center"><input type="checkbox" class="mr-2"> Micro entreprise</label>
+                    <label class="flex items-center"><input type="checkbox" class="mr-2"> Cluster</label>
+                    <label class="flex items-center"><input type="checkbox" class="mr-2"> Spin off</label>
+                    <input type="text" placeholder="Autres..." class="form-input mt-1 h-8">
+                </div>
+                
+                <div class="mt-5 bg-blue-100 p-3 rounded border border-blue-200">
+                    <span class="text-sm font-bold text-blue-900 block mb-2">Éligibilité au Label Startup</span>
+                    <div class="flex gap-4 text-sm font-medium text-blue-800">
+                        <label><input type="radio" name="label_startup"> Oui</label>
+                        <label><input type="radio" name="label_startup"> Non</label>
+                        <label><input type="radio" name="label_startup"> À évaluer</label>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 12 (Ajoutée) -->
+        <h2 class="section-header bg-emerald-700">12. Propositions d’amélioration à faire sur la fiche</h2>
+        <div class="bg-emerald-50 p-4 rounded border border-emerald-200">
+            <p class="text-xs text-emerald-800 mb-2">Avez-vous des suggestions pour optimiser ou améliorer cette grille d'évaluation ? (Ajout de critères, reformulation, etc.)</p>
+            <textarea rows="4" class="form-textarea border-emerald-300 focus:border-emerald-500 focus:ring-emerald-500"></textarea>
+        </div>
+
+    </div>
+
+    <!-- Bouton d'impression (Flottant) -->
+    <button onclick="window.print()" class="no-print fixed bottom-8 right-8 bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-6 rounded-full shadow-xl transition-transform transform hover:scale-105 flex items-center gap-2">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+        </svg>
+        Imprimer / Sauvegarder en PDF
+    </button>
+
+</body>
+</html>
